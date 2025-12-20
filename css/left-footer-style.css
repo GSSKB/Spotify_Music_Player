@@ -4,7 +4,7 @@
 }
 
 .left{
-    width: 25%;
+    width: 18%;
   
 }
 
@@ -133,11 +133,26 @@
 
 
 .library-body{
-    
+    display: block; /* Visible by default */
     height: 450px;
     overflow-y: auto;
     margin-right: 10px;
    
+}
+
+.library-body.show{
+    display: block; /* Show when toggled */
+}
+
+.library-footer{
+    display: block; /* Visible by default */
+    padding: 20px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.library-footer.show{
+    display: block; /* Show when toggled */
 }
 
 .tool1:hover .second-box-one{
@@ -147,8 +162,27 @@
 .sb-sub{
     background-color: rgb(29, 29, 29);
     border-radius: 10px;
-    height: 140px;
+    min-height: 140px;
     padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.second-box-one,
+.second-box-two {
+    background-color: rgb(29, 29, 29);
+}
+
+.sb-sub > div:last-child {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 15px;
+    box-sizing: border-box;
 }
 
 .one-p{
@@ -172,6 +206,8 @@
     box-shadow: none;
     box-shadow: none;
     transition: transform 0.3s ease;
+    box-sizing: border-box;
+    max-width: 100%;
 }
 
 .button-p:hover{
@@ -182,6 +218,20 @@
 .links-footer{
     font-size: 11px;
     gap: 13px;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.link-language-button{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 15px 0 0 0 !important;
+    box-sizing: border-box;
+    margin: 0 !important;
 }
 
 .links-footer a{
@@ -198,6 +248,7 @@
     width: 100px;
     height: 32px;
     transition: transform 0.1s ease-out;
+    box-sizing: border-box;
 }
 
 .btn:hover{

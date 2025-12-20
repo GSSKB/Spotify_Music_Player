@@ -60,8 +60,18 @@ async function getsongs(folder) {
     for (let i = 0; i < as.length; i++) {
         const element = as[i];
         if (element.href.endsWith(".mp3")) {
-            songs.push(element.href.split(`/${folder}/`)[1]); // after if condition href that ends with .mp3 is going to store ins empty array songs.
-
+            // Encode folder path parts for URL matching
+            const encodedFolder = folder.split('/').map(part => encodeURIComponent(part)).join('/');
+            const parts = element.href.split(`/${encodedFolder}/`);
+            if (parts.length > 1) {
+                songs.push(parts[1]);
+            } else {
+                // Fallback: try with original folder (in case it's already encoded)
+                const fallbackParts = element.href.split(`/${folder}/`);
+                if (fallbackParts.length > 1) {
+                    songs.push(fallbackParts[1]);
+                }
+            }
         }
     }
 
@@ -152,7 +162,7 @@ async function displayalbums() {
         const e = array[index];
 
         if (e.href.includes("/songs/")) {
-            albumfolder = e.href.split("/").slice(-1)[0];
+            albumfolder = decodeURIComponent(e.href.split("/").slice(-1)[0]);
             
             // Skip if it's the parent directory
             if (albumfolder === 'songs' || albumfolder === '') continue;
@@ -164,7 +174,7 @@ async function displayalbums() {
                 
                 // Create album card with new structure
                 albumsGrid.innerHTML += `
-                <div class="album-card" data-folder="${response.title}">
+                <div class="album-card" data-folder="${albumfolder}">
                     <div class="album-cover">
                         <img src="/songs/${albumfolder}/cover.jpg" alt="${response.title}">
                         <button class="play-overlay">
@@ -350,6 +360,17 @@ async function main() {
     })
 
 
+}
+
+// Function to toggle library visibility
+function show_library() {
+    const libraryBody = document.querySelector(".library-body");
+    const libraryFooter = document.querySelector(".library-footer");
+    
+    if (libraryBody && libraryFooter) {
+        libraryBody.classList.toggle("show");
+        libraryFooter.classList.toggle("show");
+    }
 }
 
 main()
